@@ -1,0 +1,32 @@
+import { Router } from "express";
+import { getGameState, getState, setDay, setNight } from "./main";
+import { Handler } from "./_types";
+import { emit } from "../domains/ws";
+
+export const router = Router();
+
+const numId: Handler = (req, res, next) => {
+  req.params.gameId = +req.params.gameId || 0;
+
+  next();
+};
+
+const insertUpdate: Handler = (req, res, next) => {
+  res.on('close', async () => {
+    const state = await getGameState(+req.params.gameId);
+
+    emit('/games/' + req.params.gameId + '/state', 'update', state);
+  });
+
+  next();
+};
+
+router.use('/games/:gameId', numId);
+
+router.get('/games/:gameId/state', getState);
+
+router.use('/games/:gameId', insertUpdate);
+
+router.post('/games/:gameId/day', setDay);
+
+router.post('/games/:gameId/night', setNight);
