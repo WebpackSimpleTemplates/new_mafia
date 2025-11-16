@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getGameState, getState, setDay, setNight } from "./main";
+import { getGameState, getState, setCitySound, setDay, setMusic, setNight, setSoundVolume } from "./main";
 import { Handler } from "./_types";
 import { emit } from "../domains/ws";
 
@@ -22,11 +22,12 @@ const insertUpdate: Handler = (req, res, next) => {
 };
 
 router.use('/games/:gameId', numId);
-
 router.get('/games/:gameId/state', getState);
 
 router.use('/games/:gameId', insertUpdate);
 
 router.post('/games/:gameId/day', setDay);
-
 router.post('/games/:gameId/night', setNight);
+router.post('/games/:gameId/city-sound', setCitySound);
+router.post('/games/:gameId/music', setMusic);
+router.put('/games/:gameId/volume', setSoundVolume);

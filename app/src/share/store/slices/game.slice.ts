@@ -1,14 +1,16 @@
 import { createSlice } from "@reduxjs/toolkit";
-
-export type GameState = {
-  id: number,
-  title: string,
-  background: string,
-};
+import type { GameState } from "../types";
 
 export const gameSlice = createSlice({
   name: 'game',
-  initialState: {} as GameState,
+  initialState: {
+    id: null,
+    title: null,
+    background: null,
+    sound: null, 
+    sound_vol: null,
+    gamers: [],
+  } as GameState,
   reducers: {
     setState(_, { payload }: { payload: GameState }) {
       return payload;

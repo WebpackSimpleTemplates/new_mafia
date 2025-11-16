@@ -1,4 +1,4 @@
-import { Game } from './Game';
+import { Game } from "@/pages/game";
 
 export function App() {
   return (
