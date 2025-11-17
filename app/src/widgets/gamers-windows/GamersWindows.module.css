@@ -9,7 +9,6 @@
   gap: 10px;
   justify-content: center;
   align-items: start;
-  padding-bottom: 200px;
 }
 
 .column::-webkit-scrollbar {

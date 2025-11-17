@@ -14,6 +14,6 @@ PUT http://localhost:3000/api/games/1/volume
 Content-Type: application/json
 
 {
-  "volume": 0.0
+  "volume": 0.01
 }
 
