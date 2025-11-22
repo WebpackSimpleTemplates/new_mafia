@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getGameState, getState, setCitySound, setDay, setMusic, setNight, setSoundVolume } from "./main";
+import { getGameState, getState, setCitySound, setDay, setDead, setMusic, setNight, setNotDead, setSoundVolume } from "./main";
 import { Handler } from "./_types";
 import { emit } from "../domains/ws";
 
@@ -12,10 +12,17 @@ const numId: Handler = (req, res, next) => {
 };
 
 const insertUpdate: Handler = (req, res, next) => {
-  res.on('close', async () => {
-    const state = await getGameState(+req.params.gameId);
+  const gameId = +req.params?.gameId;
 
-    emit('/games/' + req.params.gameId + '/state', 'update', state);
+  if (!gameId) {
+    res.status(422).send('gameId must be int').end()
+    return;
+  }
+
+  res.on('close', async () => {
+    const state = await getGameState(+gameId);
+
+    emit('/games/' + gameId + '/state', 'update', state);
   });
 
   next();
@@ -31,3 +38,5 @@ router.post('/games/:gameId/night', setNight);
 router.post('/games/:gameId/city-sound', setCitySound);
 router.post('/games/:gameId/music', setMusic);
 router.put('/games/:gameId/volume', setSoundVolume);
+router.put('/games/:gameId/dead/:userId', setDead);
+router.put('/games/:gameId/nodead/:userId', setNotDead);

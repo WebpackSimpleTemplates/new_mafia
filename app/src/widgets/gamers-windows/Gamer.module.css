@@ -5,12 +5,14 @@
   align-items: center;
   background: rgba(0, 0, 0, 0.6);
   position: relative;
+  overflow: hidden;
 }
 
 .avatar {
   object-fit: cover;
   object-position: center;
   border-radius: 50%;
+  transition: 150ms;
 }
 
 .username {
@@ -19,6 +21,21 @@
   bottom: 0;
   font-size: small;
   padding: 5px;
+}
+
+.imageStatus {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 20px;
+}
+
+.hide {
+  opacity: 0;
 }
 
 

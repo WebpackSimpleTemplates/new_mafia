@@ -4,7 +4,7 @@ import { Handler } from "./_types";
 export async function getGameState(gameId: number) {
   const [game, gamers] = await Promise.all([
     db.query(`SELECT id, title, background, sound, sound_vol FROM games WHERE id = $1`, [gameId]).then((r) => r.rows[0]),
-    db.query(`SELECT u.id, u.username, u.email, u.avatar, g.order_seq FROM users u JOIN gamers g ON g.user_id = u.id WHERE g.game_id = $1`, [gameId]).then((r) => r.rows),
+    db.query(`SELECT u.id, u.username, u.email, u.avatar, g.order_seq, g.image_status FROM users u JOIN gamers g ON g.user_id = u.id WHERE g.game_id = $1`, [gameId]).then((r) => r.rows),
   ]);
 
   if (!game) {
@@ -70,3 +70,19 @@ export const setSoundVolume: Handler = async (req, res) => {
 
   res.status(204).end();
 };
+
+export const setDead: Handler = async (req, res) => {
+  const { gameId, userId } = req.params;
+
+  await db.query(`UPDATE gamers SET image_status = '/uploads/dead.png' WHERE game_id = $1 AND user_id = $2`, [gameId, +(userId || 0)]);
+
+  res.status(204).end();
+}
+
+export const setNotDead: Handler = async (req, res) => {
+  const { gameId, userId } = req.params;
+
+  await db.query(`UPDATE gamers SET image_status = NULL WHERE game_id = $1 AND user_id = $2`, [gameId, +(userId || 0)]);
+
+  res.status(204).end();
+}

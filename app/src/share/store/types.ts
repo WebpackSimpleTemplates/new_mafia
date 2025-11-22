@@ -4,6 +4,7 @@ export type User = {
   username: string,
   avatar: string,
   order_seq: number,
+  image_status?: string,
 }
 
 export type GameState = {

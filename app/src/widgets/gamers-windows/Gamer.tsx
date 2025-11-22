@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import style from './Gamer.module.css';
 import { gamersCountSelector, gamerSelector } from '@/share/store';
+import { ImageStatus } from './ImageStatus';
 
 export function Gamer({ id }: { id: number }) {
   const user = useSelector(gamerSelector(id));
@@ -26,10 +27,11 @@ export function Gamer({ id }: { id: number }) {
 
   return (
     <div className={style.window + ' ' + size}>
-      <img src={user.avatar} className={style.avatar} />
       <div className={style.username}>
         {user.username}
       </div>
+      <img src={user.avatar} className={style.avatar + (user.image_status ? ' ' + style.hide : '')} />
+      <ImageStatus id={id} />
     </div>
   );
 }
